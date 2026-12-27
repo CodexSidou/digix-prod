@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Supplier integration registry.
  *
  * Real manual fulfillment is always available: an operator purchases from an
@@ -9,6 +9,7 @@
  */
 import type { Supplier, SupplierAdapterKind } from '@/types';
 import { ExudosSupplierAdapter } from './exudos';
+import { WasmouSupplierAdapter } from './wasmou';
 
 export interface SupplierPurchaseInput {
   supplierName: string;
@@ -53,7 +54,7 @@ export class UnconfiguredApiSupplierAdapter implements SupplierAdapter {
   readonly supportsAutoPurchase = false;
 
   constructor(
-    readonly kind: Exclude<SupplierAdapterKind, 'manual' | 'exudos'>,
+    readonly kind: Exclude<SupplierAdapterKind, 'manual' | 'exudos' | 'wasmou'>,
     readonly label: string
   ) {}
 
@@ -74,6 +75,7 @@ export class SupplierManager {
   constructor() {
     this.register(new ManualSupplierAdapter());
     this.register(new ExudosSupplierAdapter());
+    this.register(new WasmouSupplierAdapter());
     this.register(new UnconfiguredApiSupplierAdapter('xsolla', 'Xsolla'));
     this.register(new UnconfiguredApiSupplierAdapter('digital_codes', 'Digital Codes'));
   }
