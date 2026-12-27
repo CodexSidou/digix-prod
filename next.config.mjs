@@ -6,7 +6,6 @@ const nextConfig = {
       { protocol: 'https', hostname: 'placehold.co' }
     ]
   },
-  // output: 'standalone',  // Removed - causing Vercel static build issues
   reactStrictMode: true,
   async headers() {
     return [

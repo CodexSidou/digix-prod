@@ -714,7 +714,7 @@ async function fulfillPaidOrder(orderId: string): Promise<void> {
   if (!supabase) return;
   const { data: orderRow, error: orderError } = await supabase
     .from('orders')
-    .select('id, status, order_items(*)')
+    .select('id, user_id, reference, status, order_items(*)')
     .eq('id', orderId)
     .maybeSingle();
   if (orderError || !orderRow) {
