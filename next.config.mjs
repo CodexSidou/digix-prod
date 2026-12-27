@@ -6,6 +6,7 @@ const nextConfig = {
       { protocol: 'https', hostname: 'placehold.co' }
     ]
   },
+  output: 'standalone',
   async headers() {
     return [
       {
@@ -18,7 +19,7 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: "base-uri 'self'; object-src 'none'; frame-ancestors 'none'" }
         ]
       }
-    ];
+    ]
   }
 };
 
