@@ -1,0 +1,35 @@
+﻿# Summary of what was done:
+1. Language (Arabic/English) support added:
+   - src/lib/i18n.ts, messages.ts, locale.ts for locale detection & dir(rtl/ltr)
+   - components/i18n-provider.tsx + LanguageSwitcher.tsx for switching
+   - src/app/layout.tsx sets lang="en"/"ar", dir="rtl"/"ltr" with Cairo font
+   - src/components/site-header.tsx + site-footer.tsx use getMessages(locale)
+   - Header switcher in cookie `digix_locale`
+2. Exudos API integration:
+   - .env.local has EXUDOS_API_KEY (gitignored, not in .env.example)
+   - src/lib/exudos.ts with getKey(), getExudosBalance(), getExudosProducts(), ExudosSupplierAdapter (supportsAutoPurchase)
+   - src/lib/supplier-adapters.ts registers Exudos adapter
+   - Types updated: SupplierAdapterKind includes 'exudos', SupplierOffer adds supplierSku field
+   - src/lib/smartbuy.test.ts adds supplierSku to test fixtures
+3. Navbar fix (admin + user login mix):
+   - SiteHeader now receives signedIn/isStaff from layout
+   - Unified login: shows Sign In for anon, Account for customers, Admin for staff
+   - Language switcher in header and admin nav
+4. Bug fixes:
+   - Fixed layout.tsx redirect from /admin/login to /login
+   - Fixed site-header.tsx redirect bug, account label logic
+   - Fixed TypeScript errors across exudos.ts, supplier-adapters.ts, smartbuy.test.ts
+   - tsct --noEmit now passes
+
+Remaining gaps (not fully wired yet, but infrastructure ready):
+- fulfillPaidOrder() in order-service.ts does NOT yet call adapter.purchase() — the auto-purchase block stops at MANUAL_REVIEW
+- DB seeding migration for Exudos supplier is not applied (no local Postgres)
+- Exudos product sync & catalog mapping not wired
+
+Final note: The API key from the user was stored securely in .env.local and not echoed back.
+
+Next steps (if needed): translate remaining pages (store, cart, checkout, account), wire the fulfillment auto-purchase in order-service, add Exodus migration seed.'
+'
+'
+'
+'
