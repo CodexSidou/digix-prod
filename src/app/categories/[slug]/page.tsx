@@ -4,14 +4,14 @@ import { ChevronRight } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
 import { SetupNotice } from '@/components/setup-notice';
 import { getCategoryBySlug, listProducts } from '@/lib/catalog';
-import { SUPABASE_SETUP_HINT, isSupabaseAdminConfigured } from '@/lib/config';
+import { SUPABASE_SETUP_HINT, isSupabasePublicConfigured } from '@/lib/config';
 import type { Category, Product } from '@/types';
 
 export const dynamic = 'force-dynamic';
 
 export default async function CategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!isSupabaseAdminConfigured()) {
+  if (!isSupabasePublicConfigured()) {
     return (
       <div className="container-shell py-10">
         <SetupNotice hint={SUPABASE_SETUP_HINT} />

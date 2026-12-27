@@ -1,4 +1,5 @@
 ﻿import 'server-only';
+import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
   Category,
   Currency,
@@ -88,6 +89,26 @@ interface ProfileRow {
   created_at: string;
 }
 
+let cachedPublicClient: { url: string; key: string; client: SupabaseClient } | null = null;
+
+function publicDb() {
+  const admin = getAdminClient();
+  if (admin) return admin;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) throw new Error(SUPABASE_SETUP_HINT);
+  if (!cachedPublicClient || cachedPublicClient.url !== url || cachedPublicClient.key !== key) {
+    cachedPublicClient = {
+      url,
+      key,
+      client: createSupabaseClient(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false }
+      })
+    };
+  }
+  return cachedPublicClient.client;
+}
+
 function db() {
   const client = getAdminClient();
   if (!client) throw new Error(SUPABASE_SETUP_HINT);
@@ -155,7 +176,7 @@ function toSupplier(row: SupplierRow): Supplier {
 }
 
 export async function listCategories(): Promise<Category[]> {
-  const { data, error } = await db().from('categories').select('id, name, slug, description, icon').order('name');
+  const { data, error } = await publicDb().from('categories').select('id, name, slug, description, icon').order('name');
   if (error) {
     logError('listCategories', error);
     throw new Error('Could not load categories from the database.');
@@ -164,7 +185,7 @@ export async function listCategories(): Promise<Category[]> {
 }
 
 export async function getCategoryBySlug(slug: string): Promise<Category | null> {
-  const { data, error } = await db()
+  const { data, error } = await publicDb()
     .from('categories')
     .select('id, name, slug, description, icon')
     .eq('slug', slug)
@@ -177,7 +198,8 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
 }
 
 export async function listProducts(options?: { includeInactive?: boolean }): Promise<Product[]> {
-  let query = db()
+  const client = options?.includeInactive ? db() : publicDb();
+  let query = client
     .from('products')
     .select(
       'id, name, slug, description, image_url, category_id, platform, regions, status, featured, activation_instructions, tags'
@@ -193,7 +215,7 @@ export async function listProducts(options?: { includeInactive?: boolean }): Pro
   const rows = (data ?? []) as ProductRow[];
   if (rows.length === 0) return [];
 
-  const { data: variantData, error: variantError } = await db()
+  const { data: variantData, error: variantError } = await client
     .from('product_variants')
     .select(
       'id, product_id, label, sku, region, currency, retail_price_minor, compare_at_minor, stock_count, delivery_type'
@@ -221,7 +243,8 @@ export async function getProductBySlug(
   slug: string,
   options?: { includeInactive?: boolean }
 ): Promise<Product | null> {
-  let query = db()
+  const client = options?.includeInactive ? db() : publicDb();
+  let query = client
     .from('products')
     .select(
       'id, name, slug, description, image_url, category_id, platform, regions, status, featured, activation_instructions, tags'
@@ -236,7 +259,7 @@ export async function getProductBySlug(
   }
   if (!data) return null;
 
-  const { data: variantData, error: variantError } = await db()
+  const { data: variantData, error: variantError } = await client
     .from('product_variants')
     .select(
       'id, product_id, label, sku, region, currency, retail_price_minor, compare_at_minor, stock_count, delivery_type'

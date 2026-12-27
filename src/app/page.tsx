@@ -20,7 +20,7 @@ import type { Category, Product } from '@/types';
 import { ProductCard } from '@/components/product-card';
 import { SetupNotice } from '@/components/setup-notice';
 import { listCategories, listProducts } from '@/lib/catalog';
-import { SUPABASE_SETUP_HINT, isSupabaseAdminConfigured } from '@/lib/config';
+import { SUPABASE_SETUP_HINT, isSupabasePublicConfigured } from '@/lib/config';
 import { getLocale } from '@/lib/locale';
 import { getMessages } from '@/lib/messages';
 
@@ -46,7 +46,7 @@ const categoryAccent = [
 ];
 
 async function loadHomeCatalog(): Promise<{ categories: Category[]; products: Product[]; error: string }> {
-  if (!isSupabaseAdminConfigured()) {
+  if (!isSupabasePublicConfigured()) {
     return { categories: [], products: [], error: SUPABASE_SETUP_HINT };
   }
   try {

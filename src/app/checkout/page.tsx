@@ -3,7 +3,7 @@ import { CheckoutForm } from '@/components/checkout-form';
 import { SetupNotice } from '@/components/setup-notice';
 import { listProducts } from '@/lib/catalog';
 import { PAYMENT_SETUP_HINT, getChargilyConfig } from '@/lib/chargily';
-import { SUPABASE_SETUP_HINT, isSupabaseAdminConfigured } from '@/lib/config';
+import { SUPABASE_SETUP_HINT, isSupabasePublicConfigured } from '@/lib/config';
 import type { Product } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ export default async function CheckoutPage() {
 
   let products: Product[] = [];
   let loadError = '';
-  if (!isSupabaseAdminConfigured()) {
+  if (!isSupabasePublicConfigured()) {
     loadError = SUPABASE_SETUP_HINT;
   } else {
     try {

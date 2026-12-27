@@ -1,7 +1,7 @@
 import { CartView } from '@/components/cart-view';
 import { SetupNotice } from '@/components/setup-notice';
 import { listProducts } from '@/lib/catalog';
-import { SUPABASE_SETUP_HINT, isSupabaseAdminConfigured } from '@/lib/config';
+import { SUPABASE_SETUP_HINT, isSupabasePublicConfigured } from '@/lib/config';
 import type { Product } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export default async function CartPage() {
   let products: Product[] = [];
   let loadError = '';
 
-  if (!isSupabaseAdminConfigured()) {
+  if (!isSupabasePublicConfigured()) {
     loadError = SUPABASE_SETUP_HINT;
   } else {
     try {

@@ -3,7 +3,7 @@ import { Search, SlidersHorizontal } from 'lucide-react';
 import { ProductCard } from '@/components/product-card';
 import { SetupNotice } from '@/components/setup-notice';
 import { listCategories, listProducts } from '@/lib/catalog';
-import { SUPABASE_SETUP_HINT, isSupabaseAdminConfigured } from '@/lib/config';
+import { SUPABASE_SETUP_HINT, isSupabasePublicConfigured } from '@/lib/config';
 import type { Category, Product } from '@/types';
 
 export const dynamic = 'force-dynamic';
@@ -24,7 +24,7 @@ export default async function StorePage({
   let categories: Category[] = [];
   let loadError = '';
 
-  if (!isSupabaseAdminConfigured()) {
+  if (!isSupabasePublicConfigured()) {
     loadError = SUPABASE_SETUP_HINT;
   } else {
     try {
