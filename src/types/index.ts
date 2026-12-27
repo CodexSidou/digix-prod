@@ -2,7 +2,7 @@ export type Currency = 'EUR' | 'USD' | 'DZD';
 export type ProductStatus = 'active' | 'draft' | 'archived';
 export type Platform = 'PC' | 'Steam' | 'Xbox' | 'PlayStation' | 'Mobile' | 'Cross-platform';
 export type Region = 'GLOBAL' | 'EU' | 'US' | 'MENA' | 'DZ';
-export type SupplierAdapterKind = 'manual' | 'xsolla' | 'digital_codes' | 'exudos' | 'wasmou';
+export type SupplierAdapterKind = 'manual' | 'xsolla' | 'digital_codes' | 'exudos' | 'wasmou' | 'muwarid';
 export type SupplierStatus = 'healthy' | 'degraded' | 'down' | 'unconfigured';
 
 export interface Category { id: string; name: string; slug: string; description: string; icon: string; }

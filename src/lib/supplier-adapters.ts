@@ -10,6 +10,7 @@
 import type { Supplier, SupplierAdapterKind } from '@/types';
 import { ExudosSupplierAdapter } from './exudos';
 import { WasmouSupplierAdapter } from './wasmou';
+import { MuwaridSupplierAdapter } from './muwarid';
 
 export interface SupplierPurchaseInput {
   supplierName: string;
@@ -54,7 +55,7 @@ export class UnconfiguredApiSupplierAdapter implements SupplierAdapter {
   readonly supportsAutoPurchase = false;
 
   constructor(
-    readonly kind: Exclude<SupplierAdapterKind, 'manual' | 'exudos' | 'wasmou'>,
+    readonly kind: Exclude<SupplierAdapterKind, 'manual' | 'exudos' | 'wasmou' | 'muwarid'>,
     readonly label: string
   ) {}
 
@@ -76,6 +77,7 @@ export class SupplierManager {
     this.register(new ManualSupplierAdapter());
     this.register(new ExudosSupplierAdapter());
     this.register(new WasmouSupplierAdapter());
+    this.register(new MuwaridSupplierAdapter());
     this.register(new UnconfiguredApiSupplierAdapter('xsolla', 'Xsolla'));
     this.register(new UnconfiguredApiSupplierAdapter('digital_codes', 'Digital Codes'));
   }
