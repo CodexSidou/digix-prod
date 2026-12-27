@@ -1,4 +1,4 @@
-﻿import 'server-only';
+import 'server-only';
 import { createClient as createSupabaseClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
   Category,
