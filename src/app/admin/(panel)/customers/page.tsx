@@ -23,10 +23,10 @@ export default async function AdminCustomersPage() {
 
   return (
     <div>
-      <h1 className="section-title text-3xl md:text-4xl text-white">Customers</h1>
-      <p className="text-[#94A3B8] mt-2 mb-6">Profiles stored in Supabase Auth and the DIGIX profiles table. Row Level Security lets each customer read only their own records.</p>
+      <h1 className="section-title text-3xl md:text-4xl text-slate-900">Customers</h1>
+      <p className="text-slate-500 mt-2 mb-6">Profiles stored in Supabase Auth and the DIGIX profiles table. Row Level Security lets each customer read only their own records.</p>
       {profiles.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-[#94A3B8]">No customer profiles yet.</div>
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">No customer profiles yet.</div>
       ) : (
         <div className="glass rounded-2xl overflow-x-auto">
           <table>
@@ -36,8 +36,8 @@ export default async function AdminCustomersPage() {
                 const paid = paidByUser.get(u.id);
                 return (
                   <tr key={u.id}>
-                    <td className="text-white font-medium">{u.name}</td>
-                    <td className="text-sm text-[#B7C5D8]">{u.email}</td>
+                    <td className="text-slate-900 font-medium">{u.name}</td>
+                    <td className="text-sm text-slate-600">{u.email}</td>
                     <td><span className="chip capitalize">{u.role.replace('_', ' ')}</span></td>
                     <td>{paid?.count ?? 0}</td>
                     <td>{formatMoneySmart(paid?.totalMinor ?? 0, 'DZD')}</td>

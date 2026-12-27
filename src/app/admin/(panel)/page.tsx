@@ -58,19 +58,19 @@ export default async function AdminOverviewPage() {
   }
 
   const stats = [
-    { label: 'Paid sales (gross)', value: formatMoneySmart(salesMinor, currency), icon: DollarSign, note: 'Orders with a confirmed payment', accent: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/25' },
-    { label: 'Orders', value: String(orders.length), icon: ShoppingCart, note: `${pending.length} open`, accent: 'text-violet-300 bg-violet-500/15 border-violet-400/25' },
-    { label: 'Deliveries', value: String(delivered.length), icon: PackageCheck, note: 'Fulfilled orders with a delivery on file', accent: 'text-sky-300 bg-sky-500/15 border-sky-400/25' },
-    { label: 'Estimated contribution', value: formatMoneySmart(estContribution, currency), icon: TrendingUp, note: 'Estimate from cheapest enabled offer, not realized profit', accent: 'text-indigo-300 bg-indigo-500/15 border-indigo-400/25' },
-    { label: 'Needs attention', value: String(attention.length), icon: AlertTriangle, note: 'Purchase failed / manual review / refund pending', accent: attention.length > 0 ? 'text-amber-300 bg-amber-500/15 border-amber-400/25' : 'text-[#94a3b8] bg-white/[0.04] border-white/[0.08]' }
+    { label: 'Paid sales (gross)', value: formatMoneySmart(salesMinor, currency), icon: DollarSign, note: 'Orders with a confirmed payment', accent: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+    { label: 'Orders', value: String(orders.length), icon: ShoppingCart, note: `${pending.length} open`, accent: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+    { label: 'Deliveries', value: String(delivered.length), icon: PackageCheck, note: 'Fulfilled orders with a delivery on file', accent: 'text-sky-700 bg-sky-50 border-sky-200' },
+    { label: 'Estimated contribution', value: formatMoneySmart(estContribution, currency), icon: TrendingUp, note: 'Estimate from cheapest enabled offer, not realized profit', accent: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
+    { label: 'Needs attention', value: String(attention.length), icon: AlertTriangle, note: 'Purchase failed / manual review / refund pending', accent: attention.length > 0 ? 'text-amber-700 bg-amber-100 border-amber-200' : 'text-slate-500 bg-slate-100 border-slate-200' }
   ];
 
   return (
     <div>
       <div className="mb-7">
         <div className="eyebrow">Admin</div>
-        <h1 className="section-title text-4xl text-white mt-2">Overview</h1>
-        <p className="text-[#94a3b8] mt-1.5 text-sm">Live numbers from the database. Estimated contribution is clearly distinguished from realized profit.</p>
+        <h1 className="section-title text-4xl text-slate-900 mt-2">Overview</h1>
+        <p className="text-slate-500 mt-1.5 text-sm">Live numbers from the database. Estimated contribution is clearly distinguished from realized profit.</p>
       </div>
 
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -79,9 +79,9 @@ export default async function AdminOverviewPage() {
             <div className={`h-9 w-9 rounded-xl border grid place-items-center mb-4 ${s.accent}`}>
               <s.icon size={18} />
             </div>
-            <div className="text-xs font-medium text-[#94a3b8]">{s.label}</div>
-            <div className="text-2xl font-bold text-white mt-1 tabular-nums">{s.value}</div>
-            <div className="text-[11px] text-[#64748b] mt-1.5 leading-4">{s.note}</div>
+            <div className="text-xs font-medium text-slate-500">{s.label}</div>
+            <div className="text-2xl font-bold text-slate-900 mt-1 tabular-nums">{s.value}</div>
+            <div className="text-[11px] text-slate-500 mt-1.5 leading-4">{s.note}</div>
           </div>
         ))}
       </div>
@@ -89,22 +89,22 @@ export default async function AdminOverviewPage() {
       <div className="grid lg:grid-cols-2 gap-4 mt-6">
         <div className="surface-card rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-white flex items-center gap-2"><Truck size={18} className="text-[#a78bfa]" /> Suppliers</h2>
-            <Link href="/admin/suppliers" className="text-xs font-semibold text-[#a78bfa] hover:text-white inline-flex items-center gap-1">
+            <h2 className="font-semibold text-slate-900 flex items-center gap-2"><Truck size={18} className="text-[#059669]" /> Suppliers</h2>
+            <Link href="/admin/suppliers" className="text-xs font-semibold text-[#059669] hover:text-slate-900 inline-flex items-center gap-1">
               View all <ArrowRight size={13} />
             </Link>
           </div>
           {suppliers.length === 0 ? (
-            <p className="text-sm text-[#94a3b8]">No suppliers configured yet.</p>
+            <p className="text-sm text-slate-500">No suppliers configured yet.</p>
           ) : (
             <ul className="space-y-2">
               {suppliers.map((s) => (
-                <li key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-[#070910]/60 border border-white/[0.06] px-3.5 py-2.5 text-sm">
+                <li key={s.id} className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 border border-slate-100 px-3.5 py-2.5 text-sm">
                   <div>
-                    <div className="text-[#e2e8f0] font-medium">{s.name}</div>
-                    <div className="text-[11px] text-[#64748b]">{supplierManager.labelFor(s.adapter)} adapter</div>
+                    <div className="text-slate-800 font-medium">{s.name}</div>
+                    <div className="text-[11px] text-slate-500">{supplierManager.labelFor(s.adapter)} adapter</div>
                   </div>
-                  <span className={`text-xs font-semibold capitalize ${s.status === 'healthy' ? 'text-emerald-300' : s.status === 'unconfigured' ? 'text-[#94a3b8]' : 'text-amber-300'}`}>
+                  <span className={`text-xs font-semibold capitalize ${s.status === 'healthy' ? 'text-emerald-700' : s.status === 'unconfigured' ? 'text-slate-500' : 'text-amber-700'}`}>
                     {s.enabled ? s.status : 'disabled'}
                   </span>
                 </li>
@@ -114,13 +114,13 @@ export default async function AdminOverviewPage() {
         </div>
 
         <div className="surface-card rounded-2xl p-5">
-          <h2 className="font-semibold text-white mb-4">Automation status</h2>
+          <h2 className="font-semibold text-slate-900 mb-4">Automation status</h2>
           <div className="space-y-2.5 text-sm">
-            <div className="flex justify-between py-1 border-b border-white/[0.05]"><span className="text-[#94a3b8]">Auto-purchase</span><span className={`font-semibold ${settings.autoPurchaseEnabled ? 'text-emerald-300' : 'text-amber-300'}`}>{settings.autoPurchaseEnabled ? 'Enabled' : 'Disabled'}</span></div>
-            <div className="flex justify-between py-1 border-b border-white/[0.05]"><span className="text-[#94a3b8]">Emergency stop</span><span className={`font-semibold ${settings.emergencyStop ? 'text-red-300' : 'text-emerald-300'}`}>{settings.emergencyStop ? 'ACTIVE' : 'Off'}</span></div>
-            <div className="flex justify-between py-1 border-b border-white/[0.05]"><span className="text-[#94a3b8]">Minimum margin</span><span className="text-white font-semibold tabular-nums">{settings.minProfitMarginPercent}%</span></div>
-            <div className="flex justify-between py-1 border-b border-white/[0.05]"><span className="text-[#94a3b8]">Max order amount</span><span className="text-white font-semibold tabular-nums">{formatMoneySmart(settings.maxOrderAmountMinor, settings.defaultCurrency)}</span></div>
-            <div className="flex justify-between py-1"><span className="text-[#94a3b8]">Automatic supplier adapters</span><span className="text-amber-300 font-medium">None configured</span></div>
+            <div className="flex justify-between py-1 border-b border-slate-100"><span className="text-slate-500">Auto-purchase</span><span className={`font-semibold ${settings.autoPurchaseEnabled ? 'text-emerald-700' : 'text-amber-700'}`}>{settings.autoPurchaseEnabled ? 'Enabled' : 'Disabled'}</span></div>
+            <div className="flex justify-between py-1 border-b border-slate-100"><span className="text-slate-500">Emergency stop</span><span className={`font-semibold ${settings.emergencyStop ? 'text-red-600' : 'text-emerald-700'}`}>{settings.emergencyStop ? 'ACTIVE' : 'Off'}</span></div>
+            <div className="flex justify-between py-1 border-b border-slate-100"><span className="text-slate-500">Minimum margin</span><span className="text-slate-900 font-semibold tabular-nums">{settings.minProfitMarginPercent}%</span></div>
+            <div className="flex justify-between py-1 border-b border-slate-100"><span className="text-slate-500">Max order amount</span><span className="text-slate-900 font-semibold tabular-nums">{formatMoneySmart(settings.maxOrderAmountMinor, settings.defaultCurrency)}</span></div>
+            <div className="flex justify-between py-1"><span className="text-slate-500">Automatic supplier adapters</span><span className="text-amber-700 font-medium">None configured</span></div>
           </div>
           <Link href="/admin/settings" className="btn-secondary mt-5 !py-2 !px-3.5 !text-xs">Manage automation</Link>
         </div>
@@ -128,13 +128,13 @@ export default async function AdminOverviewPage() {
 
       <div className="surface-card rounded-2xl p-5 mt-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-white">Recent orders</h2>
-          <Link href="/admin/orders" className="text-xs font-semibold text-[#a78bfa] hover:text-white inline-flex items-center gap-1">
+          <h2 className="font-semibold text-slate-900">Recent orders</h2>
+          <Link href="/admin/orders" className="text-xs font-semibold text-[#059669] hover:text-slate-900 inline-flex items-center gap-1">
             View all <ArrowRight size={13} />
           </Link>
         </div>
         {orders.length === 0 ? (
-          <p className="text-sm text-[#94a3b8]">No orders yet.</p>
+          <p className="text-sm text-slate-500">No orders yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table>
@@ -142,11 +142,11 @@ export default async function AdminOverviewPage() {
               <tbody>
                 {orders.slice(0, 6).map((o) => (
                   <tr key={o.id}>
-                    <td className="font-mono text-xs text-[#cbd5e1]">{o.reference}</td>
+                    <td className="font-mono text-xs text-slate-700">{o.reference}</td>
                     <td><span className="chip">{ORDER_STATUS_LABELS[o.status] ?? o.status}</span></td>
-                    <td className="font-semibold text-white tabular-nums">{formatMoneySmart(o.totalMinor, o.currency)}</td>
-                    <td className="text-xs text-[#94a3b8]">{PAYMENT_STATUS_LABELS[o.paymentStatus] ?? o.paymentStatus}</td>
-                    <td className="text-right"><Link href="/admin/orders" className="text-xs font-semibold text-[#a78bfa] hover:text-white">Manage</Link></td>
+                    <td className="font-semibold text-slate-900 tabular-nums">{formatMoneySmart(o.totalMinor, o.currency)}</td>
+                    <td className="text-xs text-slate-500">{PAYMENT_STATUS_LABELS[o.paymentStatus] ?? o.paymentStatus}</td>
+                    <td className="text-right"><Link href="/admin/orders" className="text-xs font-semibold text-[#059669] hover:text-slate-900">Manage</Link></td>
                   </tr>
                 ))}
               </tbody>
@@ -155,7 +155,7 @@ export default async function AdminOverviewPage() {
         )}
       </div>
 
-      <p className="text-xs text-[#64748b] mt-4">Catalog: {products.length} products · {suppliers.length} suppliers · {offers.length} offers.</p>
+      <p className="text-xs text-slate-500 mt-4">Catalog: {products.length} products · {suppliers.length} suppliers · {offers.length} offers.</p>
     </div>
   );
 }

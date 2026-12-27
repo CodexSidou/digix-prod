@@ -15,12 +15,12 @@ export default async function AdminOrdersPage() {
   const orders = await getOrders();
   return (
     <div>
-      <h1 className="section-title text-3xl md:text-4xl text-white">Orders</h1>
-      <p className="text-[#94A3B8] mt-2 mb-6">
+      <h1 className="section-title text-3xl md:text-4xl text-slate-900">Orders</h1>
+      <p className="text-slate-500 mt-2 mb-6">
         Review orders, reconcile pending payments and record manual fulfillments. Refund approvals update the ledger only — return the funds to the customer from your Chargily Pay dashboard.
       </p>
       {orders.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-[#94A3B8]">No orders yet.</div>
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">No orders yet.</div>
       ) : (
         <div className="glass rounded-2xl overflow-x-auto">
           <table>
@@ -29,17 +29,17 @@ export default async function AdminOrdersPage() {
               {orders.map((o) => (
                 <tr key={o.id}>
                   <td>
-                    <div className="font-mono text-xs text-[#D7E1F0]">{o.reference}</div>
-                    <div className="text-[11px] text-[#7f8ea3]">{formatDateTime(o.createdAt)}</div>
-                    <div className="text-xs text-[#94A3B8] mt-1">{o.items[0]?.productName}{o.items.length > 1 ? ` +${o.items.length - 1}` : ''}</div>
+                    <div className="font-mono text-xs text-slate-700">{o.reference}</div>
+                    <div className="text-[11px] text-slate-500">{formatDateTime(o.createdAt)}</div>
+                    <div className="text-xs text-slate-500 mt-1">{o.items[0]?.productName}{o.items.length > 1 ? ` +${o.items.length - 1}` : ''}</div>
                   </td>
                   <td><span className="chip">{ORDER_STATUS_LABELS[o.status] ?? o.status}</span></td>
-                  <td className="text-xs text-[#B7C5D8]">
+                  <td className="text-xs text-slate-600">
                     <div>{PAYMENT_STATUS_LABELS[o.paymentStatus] ?? o.paymentStatus}</div>
-                    <div className="text-[11px] text-[#7f8ea3]">Chargily Pay</div>
+                    <div className="text-[11px] text-slate-500">Chargily Pay</div>
                   </td>
-                  <td className="font-semibold text-white">{formatMoneySmart(o.totalMinor, o.currency)}</td>
-                  <td className="font-mono text-[11px] text-[#94A3B8]">{o.supplierTransactionRef ?? '—'}</td>
+                  <td className="font-semibold text-slate-900">{formatMoneySmart(o.totalMinor, o.currency)}</td>
+                  <td className="font-mono text-[11px] text-slate-500">{o.supplierTransactionRef ?? '—'}</td>
                   <td>
                     <AdminOrderActions
                       orderId={o.id}

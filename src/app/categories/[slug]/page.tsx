@@ -40,23 +40,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="container-shell py-10 md:py-12">
-      <nav className="flex items-center gap-1.5 text-xs text-[#64748b] mb-6" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-white transition-colors">Home</Link>
+      <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-6" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
         <ChevronRight size={13} />
-        <Link href="/store" className="hover:text-white transition-colors">Store</Link>
+        <Link href="/store" className="hover:text-slate-900 transition-colors">Store</Link>
         <ChevronRight size={13} />
-        <span className="text-[#cbd5e1]">{category.name}</span>
+        <span className="text-slate-700">{category.name}</span>
       </nav>
 
-      <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#101526] via-[#0d111c] to-[#090d18] p-7 md:p-10 mb-8">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#3b82f6]/15 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 md:p-10 mb-8">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="eyebrow">Category</div>
-            <h1 className="section-title text-4xl md:text-5xl text-white mt-2">{category.name}</h1>
-            <p className="text-[#94a3b8] mt-3 max-w-xl">{category.description}</p>
+            <h1 className="section-title text-4xl md:text-5xl text-slate-900 mt-2">{category.name}</h1>
+            <p className="text-slate-600 mt-3 max-w-xl">{category.description}</p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-1.5 text-sm font-medium text-[#cbd5e1] self-start md:self-auto">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700 self-start md:self-auto">
             {list.length} item{list.length === 1 ? '' : 's'}
           </span>
         </div>
@@ -64,8 +64,8 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
       {list.length === 0 ? (
         <div className="surface-card rounded-3xl p-12 text-center">
-          <p className="text-[#cbd5e1] font-medium">No products in this category yet.</p>
-          <p className="text-sm text-[#64748b] mt-1">Explore the rest of our catalog while new listings are added.</p>
+          <p className="text-slate-700 font-medium">No products in this category yet.</p>
+          <p className="text-sm text-slate-500 mt-1">Explore the rest of our catalog while new listings are added.</p>
           <Link href="/store" className="btn-secondary mt-6">Browse all products</Link>
         </div>
       ) : (

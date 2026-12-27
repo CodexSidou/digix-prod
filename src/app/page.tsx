@@ -38,11 +38,11 @@ function categoryIcon(slug: string) {
 }
 
 const categoryAccent = [
-  'from-violet-500/20 to-indigo-500/10 text-violet-300 border-violet-400/25',
-  'from-blue-500/20 to-cyan-500/10 text-sky-300 border-sky-400/25',
-  'from-emerald-500/20 to-teal-500/10 text-emerald-300 border-emerald-400/25',
-  'from-fuchsia-500/20 to-violet-500/10 text-fuchsia-300 border-fuchsia-400/25',
-  'from-amber-500/20 to-orange-500/10 text-amber-300 border-amber-400/25'
+  'from-emerald-500/15 to-emerald-500/5 text-emerald-700 border-emerald-500/20',
+  'from-sky-500/15 to-sky-500/5 text-sky-700 border-sky-500/20',
+  'from-violet-500/15 to-violet-500/5 text-violet-700 border-violet-500/20',
+  'from-amber-500/15 to-amber-500/5 text-amber-700 border-amber-500/20',
+  'from-rose-500/15 to-rose-500/5 text-rose-700 border-rose-500/20'
 ];
 
 async function loadHomeCatalog(): Promise<{ categories: Category[]; products: Product[]; error: string }> {
@@ -70,24 +70,24 @@ export default async function HomePage() {
   return (
     <div className="relative">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-white/[0.06]">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_25%_15%,_rgba(124,58,237,0.28),_transparent_60%),radial-gradient(ellipse_60%_50%_at_85%_80%,_rgba(56,189,248,0.16),_transparent_55%)]" />
-        <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
+      <section className="relative overflow-hidden border-b border-slate-200">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_25%_15%,_rgba(5,150,105,0.12),_transparent_60%),radial-gradient(ellipse_60%_50%_at_85%_80%,_rgba(8,145,178,0.09),_transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 grid-bg opacity-70" />
 
         <div className="container-shell relative py-16 md:py-24 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
             <div className="chip mb-6">
-              <Sparkles size={13} className="text-[#c4b5fd]" />
+              <Sparkles size={13} />
               {t.home.badge}
             </div>
 
-            <h1 className="section-title text-[3.4rem] sm:text-6xl lg:text-[5rem] text-white tracking-tight">
+            <h1 className="section-title text-[3.4rem] sm:text-6xl lg:text-[5rem] text-slate-900 tracking-tight">
               {t.home.heroLine1}{' '}
               <span className="text-gradient">{t.home.heroLine2}</span>{' '}
               {t.home.heroLine3}
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg text-[#94a3b8] max-w-xl leading-7">
+            <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-xl leading-7">
               {t.home.heroDesc}
             </p>
 
@@ -97,26 +97,26 @@ export default async function HomePage() {
                 <ArrowRight size={18} />
               </Link>
               <Link href="/categories/steam-gift-cards" className="btn-secondary !px-6 !py-3.5">
-                <Gift size={17} className="text-[#a78bfa]" />
+                <Gift size={17} className="text-[#059669]" />
                 {t.home.steamCards}
               </Link>
             </div>
 
-            <div className="mt-10 pt-8 border-t border-white/[0.07] grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
-              <div className="flex items-center gap-2.5 text-sm text-[#cbd5e1]">
-                <span className="h-8 w-8 rounded-lg bg-violet-500/15 border border-violet-400/20 grid place-items-center text-[#c4b5fd] shrink-0">
+            <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
+              <div className="flex items-center gap-2.5 text-sm text-slate-700">
+                <span className="h-8 w-8 rounded-lg bg-emerald-50 border border-emerald-200 grid place-items-center text-[#059669] shrink-0">
                   <Lock size={15} />
                 </span>
                 <span className="font-medium">{t.home.encryptedDelivery}</span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#cbd5e1]">
-                <span className="h-8 w-8 rounded-lg bg-emerald-500/15 border border-emerald-400/20 grid place-items-center text-emerald-300 shrink-0">
+              <div className="flex items-center gap-2.5 text-sm text-slate-700">
+                <span className="h-8 w-8 rounded-lg bg-teal-50 border border-teal-200 grid place-items-center text-teal-700 shrink-0">
                   <ShieldCheck size={15} />
                 </span>
                 <span className="font-medium">{t.home.chargilyCheckout}</span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#cbd5e1]">
-                <span className="h-8 w-8 rounded-lg bg-sky-500/15 border border-sky-400/20 grid place-items-center text-sky-300 shrink-0">
+              <div className="flex items-center gap-2.5 text-sm text-slate-700">
+                <span className="h-8 w-8 rounded-lg bg-sky-50 border border-sky-200 grid place-items-center text-sky-700 shrink-0">
                   <Globe size={15} />
                 </span>
                 <span className="font-medium">{t.home.regionAware}</span>
@@ -126,15 +126,15 @@ export default async function HomePage() {
 
           {/* SmartBuy Showcase Card */}
           <div className="lg:col-span-5 relative">
-            <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#7c3aed]/20 via-transparent to-[#38bdf8]/20 blur-2xl" />
-            <div className="relative rounded-3xl bg-[#0d111c]/95 neon-border p-6 md:p-7 backdrop-blur-xl">
-              <div className="flex items-start justify-between gap-4 pb-5 border-b border-white/[0.07]">
+            <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-emerald-500/15 via-transparent to-sky-500/15 blur-2xl" />
+            <div className="relative rounded-3xl bg-white neon-border p-6 md:p-7">
+              <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-200">
                 <div>
                   <div className="eyebrow">{t.home.smartbuy}</div>
-                  <p className="font-display text-2xl font-bold text-white mt-1.5">{t.home.bestOffer}</p>
+                  <p className="font-display text-2xl font-bold text-slate-900 mt-1.5">{t.home.bestOffer}</p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/25 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 shrink-0">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shrink-0">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   {t.home.orderEngine}
                 </span>
               </div>
@@ -148,19 +148,19 @@ export default async function HomePage() {
                 ].map((r) => (
                   <div
                     key={r.label}
-                    className="flex items-center justify-between gap-3 rounded-xl bg-[#070910]/80 border border-white/[0.06] px-4 py-3"
+                    className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3"
                   >
-                    <span className="flex items-center gap-2 text-sm text-[#94a3b8]">
-                      <CheckCircle2 size={15} className="text-[#818cf8] shrink-0" />
+                    <span className="flex items-center gap-2 text-sm text-slate-600">
+                      <CheckCircle2 size={15} className="text-[#059669] shrink-0" />
                       {r.label}
                     </span>
-                    <span className="text-xs font-semibold text-emerald-300 text-end">{r.value}</span>
+                    <span className="text-xs font-semibold text-emerald-700 text-end">{r.value}</span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 rounded-2xl bg-gradient-to-r from-[#7c3aed]/15 via-[#4f46e5]/15 to-[#0ea5e9]/15 border border-white/[0.08] p-4">
-                <p className="text-xs leading-5 text-[#cbd5e1]">{t.home.engineDesc}</p>
+              <div className="mt-5 rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+                <p className="text-xs leading-5 text-slate-600">{t.home.engineDesc}</p>
               </div>
             </div>
           </div>
@@ -179,9 +179,9 @@ export default async function HomePage() {
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <div className="eyebrow">{t.home.shopByCategory}</div>
-                <h2 className="section-title text-3xl md:text-4xl text-white mt-2">{t.home.pickPlatform}</h2>
+                <h2 className="section-title text-3xl md:text-4xl text-slate-900 mt-2">{t.home.pickPlatform}</h2>
               </div>
-              <Link href="/store" className="text-sm font-semibold text-[#a78bfa] hover:text-white transition-colors hidden sm:inline-flex items-center gap-1">
+              <Link href="/store" className="text-sm font-semibold text-[#059669] hover:text-[#047857] transition-colors hidden sm:inline-flex items-center gap-1">
                 {t.home.viewAll}
               </Link>
             </div>
@@ -194,13 +194,13 @@ export default async function HomePage() {
                   <Link
                     key={c.id}
                     href={`/categories/${c.slug}`}
-                    className="group rounded-2xl bg-[#0d111c] border border-white/[0.08] p-5 card-hover flex flex-col"
+                    className="group rounded-2xl bg-white border border-slate-200 p-5 card-hover flex flex-col"
                   >
                     <div className={`h-11 w-11 rounded-xl bg-gradient-to-br border grid place-items-center mb-4 transition-transform duration-200 group-hover:scale-105 ${accent}`}>
                       <Icon size={20} />
                     </div>
-                    <h3 className="font-semibold text-white group-hover:text-[#c4b5fd] transition-colors">{c.name}</h3>
-                    <p className="text-xs text-[#64748b] mt-1.5 leading-5 line-clamp-2">{c.description}</p>
+                    <h3 className="font-semibold text-slate-900 group-hover:text-[#059669] transition-colors">{c.name}</h3>
+                    <p className="text-xs text-slate-500 mt-1.5 leading-5 line-clamp-2">{c.description}</p>
                   </Link>
                 );
               })}
@@ -212,17 +212,17 @@ export default async function HomePage() {
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <div className="eyebrow">{t.home.featured}</div>
-                <h2 className="section-title text-3xl md:text-4xl text-white mt-2">{t.home.readyToUnlock}</h2>
+                <h2 className="section-title text-3xl md:text-4xl text-slate-900 mt-2">{t.home.readyToUnlock}</h2>
               </div>
-              <Link href="/store" className="text-sm font-semibold text-[#a78bfa] hover:text-white transition-colors">
+              <Link href="/store" className="text-sm font-semibold text-[#059669] hover:text-[#047857] transition-colors">
                 {t.home.viewAll}
               </Link>
             </div>
 
             {featured.length === 0 ? (
-              <div className="surface-card rounded-2xl p-10 text-center text-[#94a3b8]">
+              <div className="surface-card rounded-2xl p-10 text-center text-slate-600">
                 {t.home.noFeatured}{' '}
-                <Link href="/store" className="text-[#a78bfa] hover:text-white font-medium underline underline-offset-4">
+                <Link href="/store" className="text-[#059669] hover:text-[#047857] font-medium underline underline-offset-4">
                   {t.home.storeLink}
                 </Link>
                 .
@@ -239,11 +239,11 @@ export default async function HomePage() {
       )}
 
       {/* HOW IT WORKS */}
-      <section className="border-y border-white/[0.06] bg-[#0a0d16]/70">
+      <section className="border-y border-slate-200 bg-white">
         <div className="container-shell py-16 md:py-20">
           <div className="max-w-xl mb-10">
             <div className="eyebrow">How it works</div>
-            <h2 className="section-title text-3xl md:text-4xl text-white mt-2">From cart to key in three steps</h2>
+            <h2 className="section-title text-3xl md:text-4xl text-slate-900 mt-2">From cart to key in three steps</h2>
           </div>
           <div className="grid md:grid-cols-3 gap-5">
             {[
@@ -251,15 +251,15 @@ export default async function HomePage() {
               { step: '02', icon: CreditCard, title: 'Pay securely in DZD', desc: 'Complete checkout through Chargily Pay using CIB or Edahabia. Verified automatically by signed webhook.' },
               { step: '03', icon: KeyRound, title: 'Unlock in your library', desc: 'Your key is encrypted at rest and delivered directly to your DIGIX library with full audit protection.' }
             ].map((item) => (
-              <div key={item.step} className="relative rounded-2xl bg-[#0d111c] border border-white/[0.07] p-6">
+              <div key={item.step} className="relative rounded-2xl bg-slate-50 border border-slate-200 p-6">
                 <div className="flex items-center justify-between mb-5">
-                  <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-[#7c3aed]/25 to-[#2563eb]/20 border border-[#a78bfa]/25 grid place-items-center text-[#c4b5fd]">
+                  <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center text-[#059669]">
                     <item.icon size={19} />
                   </div>
-                  <span className="font-display text-3xl font-bold text-white/[0.08]">{item.step}</span>
+                  <span className="font-display text-3xl font-bold text-slate-900/10">{item.step}</span>
                 </div>
-                <h3 className="font-semibold text-white text-lg">{item.title}</h3>
-                <p className="text-sm text-[#94a3b8] mt-2 leading-6">{item.desc}</p>
+                <h3 className="font-semibold text-slate-900 text-lg">{item.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-6">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -272,12 +272,12 @@ export default async function HomePage() {
           {t.home.perks.map((p, i) => {
             const Icon = perkIcons[i] ?? Zap;
             return (
-              <div key={p.title} className="rounded-2xl bg-[#0d111c]/80 border border-white/[0.06] p-6">
-                <div className="h-10 w-10 rounded-xl bg-white/[0.04] border border-white/[0.08] grid place-items-center text-[#a78bfa] mb-4">
+              <div key={p.title} className="rounded-2xl bg-white border border-slate-200 p-6">
+                <div className="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-200 grid place-items-center text-[#059669] mb-4">
                   <Icon size={19} />
                 </div>
-                <h3 className="font-semibold text-white text-base">{p.title}</h3>
-                <p className="text-sm text-[#94a3b8] mt-2 leading-6">{p.desc}</p>
+                <h3 className="font-semibold text-slate-900 text-base">{p.title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-6">{p.desc}</p>
               </div>
             );
           })}
@@ -286,16 +286,16 @@ export default async function HomePage() {
 
       {/* CTA BANNER */}
       <section className="container-shell pb-4">
-        <div className="relative overflow-hidden rounded-3xl border border-[#8b5cf6]/25 bg-gradient-to-br from-[#121629] via-[#0d111c] to-[#0b1324] p-8 md:p-12 lg:p-14">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#7c3aed]/25 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-[#2563eb]/20 blur-3xl" />
+        <div className="relative overflow-hidden rounded-3xl border border-emerald-600/20 bg-gradient-to-br from-[#059669] via-[#047857] to-[#0f766e] p-8 md:p-12 lg:p-14">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+          <div className="pointer-events-none absolute -left-24 -bottom-24 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
           <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="max-w-2xl">
-              <div className="eyebrow mb-3">Ready to play</div>
-              <h2 className="section-title text-3xl md:text-5xl text-white">{t.home.trustTitle}</h2>
-              <p className="text-[#94a3b8] mt-3 leading-7">{t.home.trustDesc}</p>
+              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-emerald-100 mb-3">Ready to play</div>
+              <h2 className="section-title text-3xl md:text-5xl text-slate-900">{t.home.trustTitle}</h2>
+              <p className="text-emerald-50/90 mt-3 leading-7">{t.home.trustDesc}</p>
             </div>
-            <Link href="/store" className="btn-primary !px-7 !py-3.5 shrink-0">
+            <Link href="/store" className="inline-flex items-center justify-center gap-2 bg-white text-[#047857] hover:bg-emerald-50 rounded-xl font-semibold px-7 py-3.5 transition-colors shadow-lg shrink-0">
               {t.home.startShopping}
               <ArrowRight size={18} />
             </Link>

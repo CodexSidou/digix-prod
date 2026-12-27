@@ -38,19 +38,19 @@ export function SiteHeader({
   const accountLabel = isStaff ? t.nav.admin : signedIn ? t.nav.account : t.nav.signIn;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#070910]/80 backdrop-blur-xl supports-[backdrop-filter]:bg-[#070910]/70">
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75">
       <div className="container-shell h-[72px] flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-3 shrink-0 group" aria-label={t.nav.home}>
-          <div className="relative h-9 w-9 rounded-xl bg-gradient-to-br from-[#7c3aed] via-[#4f46e5] to-[#2563eb] grid place-items-center font-display font-bold text-lg text-white shadow-[0_0_24px_rgba(124,58,237,0.45)] ring-1 ring-white/20 transition-transform duration-200 group-hover:scale-105">
+          <div className="relative h-9 w-9 rounded-xl bg-[#059669] grid place-items-center font-display font-bold text-lg text-white shadow-[0_4px_14px_rgba(5,150,105,0.3)] transition-transform duration-200 group-hover:scale-105">
             D
           </div>
           <div className="leading-none">
-            <div className="font-display font-bold text-[22px] tracking-[0.06em] text-white">{APP_NAME}</div>
-            <div className="text-[9px] font-semibold tracking-[0.26em] text-[#a78bfa] mt-0.5">{t.brand.tagline}</div>
+            <div className="font-display font-bold text-[22px] tracking-[0.06em] text-slate-900">{APP_NAME}</div>
+            <div className="text-[9px] font-semibold tracking-[0.26em] text-[#059669] mt-0.5">{t.brand.tagline}</div>
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-white/[0.07] bg-white/[0.025] p-1" aria-label="Main navigation">
+        <nav className="hidden lg:flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1" aria-label="Main navigation">
           {navItems.map((i) => {
             const active = isActive(i.href);
             return (
@@ -59,8 +59,8 @@ export function SiteHeader({
                 href={i.href}
                 className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
                   active
-                    ? 'bg-white/[0.1] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                    : 'text-[#94a3b8] hover:text-white hover:bg-white/[0.04]'
+                    ? 'bg-white text-[#047857] shadow-sm'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
                 }`}
               >
                 {i.label}
@@ -73,28 +73,28 @@ export function SiteHeader({
           <LanguageSwitcher />
           <Link
             href="/store"
-            className="h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.03] grid place-items-center text-[#cbd5e1] hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-colors"
+            className="h-9 w-9 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-50 transition-colors"
             aria-label={t.nav.searchStore}
           >
             <Search size={16} />
           </Link>
           <Link
             href="/cart"
-            className="relative h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.03] grid place-items-center text-[#cbd5e1] hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-colors"
+            className="relative h-9 w-9 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-600 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-50 transition-colors"
             aria-label={`${t.nav.cart} (${count})`}
           >
             <ShoppingCart size={16} />
             {count > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-br from-[#7c3aed] to-[#2563eb] text-white text-[10px] font-bold grid place-items-center ring-2 ring-[#070910]">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#059669] text-white text-[10px] font-bold grid place-items-center ring-2 ring-white">
                 {count}
               </span>
             )}
           </Link>
           <Link
             href={accountHref}
-            className="h-9 px-3 rounded-xl border border-white/[0.08] bg-white/[0.03] inline-flex items-center gap-1.5 text-sm font-medium text-[#cbd5e1] hover:text-white hover:border-white/20 hover:bg-white/[0.06] transition-colors"
+            className="h-9 px-3 rounded-xl border border-slate-200 bg-white inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-slate-900 hover:border-slate-300 hover:bg-slate-50 transition-colors"
           >
-            {isStaff ? <Shield size={15} className="text-[#a78bfa]" /> : <User size={15} />}
+            {isStaff ? <Shield size={15} className="text-[#059669]" /> : <User size={15} />}
             <span className="hidden xl:inline">{accountLabel}</span>
           </Link>
           <Link href="/store" className="btn-primary !py-2 !px-4 !text-sm !rounded-xl ms-1">
@@ -106,19 +106,19 @@ export function SiteHeader({
         <div className="flex md:hidden items-center gap-2">
           <Link
             href="/cart"
-            className="relative h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.03] grid place-items-center text-[#cbd5e1]"
+            className="relative h-9 w-9 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-600"
             aria-label={`${t.nav.cart} (${count})`}
           >
             <ShoppingCart size={16} />
             {count > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#7c3aed] text-white text-[10px] font-bold grid place-items-center ring-2 ring-[#070910]">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#059669] text-white text-[10px] font-bold grid place-items-center ring-2 ring-white">
                 {count}
               </span>
             )}
           </Link>
           <button
             type="button"
-            className="h-9 w-9 rounded-xl border border-white/[0.08] bg-white/[0.03] grid place-items-center text-[#cbd5e1]"
+            className="h-9 w-9 rounded-xl border border-slate-200 bg-white grid place-items-center text-slate-600"
             onClick={() => setOpen((v) => !v)}
             aria-label={t.nav.menu}
             aria-expanded={open}
@@ -129,7 +129,7 @@ export function SiteHeader({
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-white/[0.07] bg-[#0a0d16]/95 backdrop-blur-xl">
+        <div className="md:hidden border-t border-slate-200 bg-white">
           <div className="container-shell py-4 flex flex-col gap-2">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {navItems.map((i) => {
@@ -140,7 +140,7 @@ export function SiteHeader({
                     href={i.href}
                     onClick={() => setOpen(false)}
                     className={`px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                      active ? 'bg-white/[0.08] text-white' : 'text-[#94a3b8] hover:text-white hover:bg-white/[0.04]'
+                      active ? 'bg-emerald-50 text-[#047857]' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
                     {i.label}
@@ -148,7 +148,7 @@ export function SiteHeader({
                 );
               })}
             </nav>
-            <div className="pt-3 mt-1 border-t border-white/[0.08] flex items-center justify-between gap-3">
+            <div className="pt-3 mt-1 border-t border-slate-200 flex items-center justify-between gap-3">
               <LanguageSwitcher />
               <Link href="/store" onClick={() => setOpen(false)} className="btn-primary !py-2 !px-4 !text-sm flex-1">
                 {t.nav.browseStore}

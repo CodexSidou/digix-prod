@@ -30,8 +30,8 @@ export default async function AccountSupportPage({
 
   return (
     <div className="container-shell py-10 max-w-3xl">
-      <h1 className="section-title text-4xl text-white">Support</h1>
-      <p className="text-[#94A3B8] mt-2 mb-8">Need help with an order? Send us a ticket and include the order reference when relevant.</p>
+      <h1 className="section-title text-4xl text-slate-900">Support</h1>
+      <p className="text-slate-500 mt-2 mb-8">Need help with an order? Send us a ticket and include the order reference when relevant.</p>
 
       <SupportForm
         orders={recent.map((o) => ({ id: o.id, reference: o.reference }))}
@@ -39,38 +39,38 @@ export default async function AccountSupportPage({
       />
 
       <div className="glass rounded-2xl p-6 mt-4">
-        <h2 className="font-semibold text-white text-lg">Your tickets</h2>
+        <h2 className="font-semibold text-slate-900 text-lg">Your tickets</h2>
         {tickets.length === 0 ? (
-          <p className="text-sm text-[#94A3B8] mt-3">You have not opened any tickets yet.</p>
+          <p className="text-sm text-slate-500 mt-3">You have not opened any tickets yet.</p>
         ) : (
           <ul className="mt-4 space-y-4">
             {tickets.map((ticket) => (
-              <li key={ticket.id} className="rounded-xl border border-white/10 bg-white/[0.02] p-4">
+              <li key={ticket.id} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-medium text-white">{ticket.subject}</span>
+                  <span className="font-medium text-slate-900">{ticket.subject}</span>
                   <span className="chip">{SUPPORT_TICKET_STATUS_LABELS[ticket.status] ?? ticket.status}</span>
                 </div>
-                <p className="text-xs text-[#94A3B8] mt-1">
+                <p className="text-xs text-slate-500 mt-1">
                   {formatDateTime(ticket.createdAt)}
                   {ticket.orderId && referenceByOrderId.get(ticket.orderId)
                     ? ` · Order ${referenceByOrderId.get(ticket.orderId)}`
                     : ''}
                 </p>
-                <p className="text-sm text-[#C7D2E1] mt-2 whitespace-pre-wrap">{ticket.message}</p>
+                <p className="text-sm text-slate-600 mt-2 whitespace-pre-wrap">{ticket.message}</p>
               </li>
             ))}
           </ul>
         )}
       </div>
 
-      <div className="glass rounded-2xl p-6 mt-4 text-sm text-[#B7C5D8] leading-7">
-        <h2 className="font-semibold text-white text-lg mb-2">Other help</h2>
+      <div className="glass rounded-2xl p-6 mt-4 text-sm text-slate-600 leading-7">
+        <h2 className="font-semibold text-slate-900 text-lg mb-2">Other help</h2>
         {supportEmail ? (
-          <p>Email: <a className="text-[#A78BFA] hover:text-white" href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
+          <p>Email: <a className="text-[#059669] hover:text-slate-900" href={`mailto:${supportEmail}`}>{supportEmail}</a></p>
         ) : (
           <p>Email support is not published in this deployment; use the ticket form above.</p>
         )}
-        <p>Public help centre and FAQ: <Link href="/support" className="text-[#A78BFA] hover:text-white">/support</Link></p>
+        <p>Public help centre and FAQ: <Link href="/support" className="text-[#059669] hover:text-slate-900">/support</Link></p>
       </div>
     </div>
   );

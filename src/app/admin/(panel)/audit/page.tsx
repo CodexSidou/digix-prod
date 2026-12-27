@@ -13,10 +13,10 @@ export default async function AdminAuditPage() {
   const logs = await getAuditLog();
   return (
     <div>
-      <h1 className="section-title text-3xl md:text-4xl text-white">Audit logs</h1>
-      <p className="text-[#94A3B8] mt-2 mb-6">Persisted record of admin actions, delivery reveals, refunds, settings changes and payment events.</p>
+      <h1 className="section-title text-3xl md:text-4xl text-slate-900">Audit logs</h1>
+      <p className="text-slate-500 mt-2 mb-6">Persisted record of admin actions, delivery reveals, refunds, settings changes and payment events.</p>
       {logs.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-[#94A3B8]">
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">
           No audit events yet. Events are recorded when settings change, payments are confirmed, keys are revealed, orders are fulfilled or refunds are processed.
         </div>
       ) : (
@@ -26,11 +26,11 @@ export default async function AdminAuditPage() {
             <tbody>
               {logs.map((l) => (
                 <tr key={l.id}>
-                  <td className="text-xs text-[#94A3B8]">{formatDateTime(l.createdAt)}</td>
-                  <td className="text-xs text-[#D7E1F0]">{l.actorEmail || '—'}</td>
-                  <td className="font-mono text-xs text-[#A78BFA]">{l.action}</td>
-                  <td className="font-mono text-[11px] text-[#B7C5D8] break-all">{l.resourceType}:{l.resourceId}</td>
-                  <td className="text-xs text-[#B7C5D8] break-words max-w-md">{l.detail}</td>
+                  <td className="text-xs text-slate-500">{formatDateTime(l.createdAt)}</td>
+                  <td className="text-xs text-slate-700">{l.actorEmail || '—'}</td>
+                  <td className="font-mono text-xs text-[#059669]">{l.action}</td>
+                  <td className="font-mono text-[11px] text-slate-600 break-all">{l.resourceType}:{l.resourceId}</td>
+                  <td className="text-xs text-slate-600 break-words max-w-md">{l.detail}</td>
                 </tr>
               ))}
             </tbody>

@@ -49,7 +49,7 @@ export function SmartBuySimulator({ variants }: { variants: VariantOption[] }) {
   return (
     <div>
       <div className="grid sm:grid-cols-3 gap-3">
-        <label className="text-sm text-[#C7D2E1] sm:col-span-2">
+        <label className="text-sm text-slate-600 sm:col-span-2">
           Variant
           <select value={variantId} onChange={(e) => setVariantId(e.target.value)} className="mt-1 w-full">
             {variants.map((v) => (
@@ -57,7 +57,7 @@ export function SmartBuySimulator({ variants }: { variants: VariantOption[] }) {
             ))}
           </select>
         </label>
-        <label className="text-sm text-[#C7D2E1]">
+        <label className="text-sm text-slate-600">
           Requested region
           <select value={region} onChange={(e) => setRegion(e.target.value)} className="mt-1 w-full">
             {['GLOBAL', 'EU', 'US', 'MENA', 'DZ'].map((r) => <option key={r} value={r}>{r}</option>)}
@@ -69,18 +69,18 @@ export function SmartBuySimulator({ variants }: { variants: VariantOption[] }) {
       </button>
 
       {selected && !decision && !reason && (
-        <p className="text-xs text-[#94A3B8] mt-3">Retail price {formatMoneySmart(selected.retailMinor, selected.currency)}. Evaluates margin, reliability, region and speed.</p>
+        <p className="text-xs text-slate-500 mt-3">Retail price {formatMoneySmart(selected.retailMinor, selected.currency)}. Evaluates margin, reliability, region and speed.</p>
       )}
 
       {decision && (
         <div className="mt-5 space-y-3">
-          <div className={`rounded-xl p-4 border text-sm ${decision.blocked ? 'border-amber-400/30 bg-amber-400/5 text-amber-100' : 'border-[#22C55E]/30 bg-[#22C55E]/5 text-[#BBF7D0]'}`}>
+          <div className={`rounded-xl p-4 border text-sm ${decision.blocked ? 'border-amber-200 bg-amber-50 text-amber-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'}`}>
             {decision.reason}
           </div>
           {decision.selected && (
-            <div className="rounded-xl border border-[#A78BFA]/25 bg-[#6D28D9]/10 p-4 text-sm">
-              <div className="font-semibold text-white">Selected: {decision.selected.supplierName}</div>
-              <div className="text-[#C7D2E1] mt-1">Cost {formatMoneySmart(decision.selected.costMinor, decision.selected.currency)} · net contribution {formatMoneySmart(decision.selected.netMinor, decision.selected.currency)} · score {decision.selected.score}</div>
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm">
+              <div className="font-semibold text-slate-900">Selected: {decision.selected.supplierName}</div>
+              <div className="text-slate-600 mt-1">Cost {formatMoneySmart(decision.selected.costMinor, decision.selected.currency)} · net contribution {formatMoneySmart(decision.selected.netMinor, decision.selected.currency)} · score {decision.selected.score}</div>
             </div>
           )}
           {decision.ranked.length > 1 && (
@@ -90,11 +90,11 @@ export function SmartBuySimulator({ variants }: { variants: VariantOption[] }) {
                 <tbody>
                   {decision.ranked.map((r) => (
                     <tr key={r.id}>
-                      <td className="text-white">{r.supplierName}</td>
+                      <td className="text-slate-900">{r.supplierName}</td>
                       <td>{formatMoneySmart(r.costMinor, r.currency)}</td>
                       <td>{formatMoneySmart(r.netMinor, r.currency)}</td>
                       <td>{r.score}</td>
-                      <td className="text-xs text-[#94A3B8]">{r.reason}</td>
+                      <td className="text-xs text-slate-500">{r.reason}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -103,7 +103,7 @@ export function SmartBuySimulator({ variants }: { variants: VariantOption[] }) {
           )}
         </div>
       )}
-      {!decision && reason && <p className="text-sm text-red-300 mt-4">{reason}</p>}
+      {!decision && reason && <p className="text-sm text-red-600 mt-4">{reason}</p>}
     </div>
   );
 }

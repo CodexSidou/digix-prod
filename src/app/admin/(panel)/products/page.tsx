@@ -15,13 +15,13 @@ export default async function AdminProductsPage() {
 
   return (
     <div>
-      <h1 className="section-title text-3xl md:text-4xl text-white">Products</h1>
-      <p className="text-[#94A3B8] mt-2 mb-6">
+      <h1 className="section-title text-3xl md:text-4xl text-slate-900">Products</h1>
+      <p className="text-slate-500 mt-2 mb-6">
         Catalog stored in Supabase with variants, regions and availability. The catalog is seeded by migration 0002; editing products is done through SQL or the Supabase dashboard until an editing UI is added. Inactive and draft products are listed here.
       </p>
 
       {products.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-[#94A3B8]">No products found. Apply the migrations in supabase/migrations to seed the catalog.</div>
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">No products found. Apply the migrations in supabase/migrations to seed the catalog.</div>
       ) : (
         <div className="glass rounded-2xl overflow-x-auto">
           <table>
@@ -34,26 +34,26 @@ export default async function AdminProductsPage() {
                 return (
                   <tr key={p.id}>
                     <td>
-                      <div className="text-white font-medium">{p.name}</div>
-                      <div className="text-[11px] text-[#7f8ea3] font-mono">{p.slug}</div>
+                      <div className="text-slate-900 font-medium">{p.name}</div>
+                      <div className="text-[11px] text-slate-500 font-mono">{p.slug}</div>
                     </td>
-                    <td className="text-sm text-[#B7C5D8]">{categoryName.get(p.categoryId) ?? '—'}</td>
+                    <td className="text-sm text-slate-600">{categoryName.get(p.categoryId) ?? '—'}</td>
                     <td className="text-sm">{p.platform}</td>
                     <td className="text-xs">{p.regions.join(', ') || '—'}</td>
                     <td>
                       {p.variants.length === 0 ? (
-                        <span className="text-xs text-[#7f8ea3]">No variants</span>
+                        <span className="text-xs text-slate-500">No variants</span>
                       ) : (
                         <ul className="space-y-1">
                           {p.variants.map((v) => (
-                            <li key={v.id} className="text-xs text-[#B7C5D8]">
-                              <span className="text-white">{v.label}</span> · {formatMoneySmart(v.retailPriceMinor, v.currency)} · {v.region} · stock {v.stockCount} · {v.deliveryType}
+                            <li key={v.id} className="text-xs text-slate-600">
+                              <span className="text-slate-900">{v.label}</span> · {formatMoneySmart(v.retailPriceMinor, v.currency)} · {v.region} · stock {v.stockCount} · {v.deliveryType}
                             </li>
                           ))}
                         </ul>
                       )}
                     </td>
-                    <td className="font-semibold text-white">{min === null ? '—' : formatMoneySmart(min, minCurrency)}</td>
+                    <td className="font-semibold text-slate-900">{min === null ? '—' : formatMoneySmart(min, minCurrency)}</td>
                     <td><span className="chip capitalize">{p.status}</span></td>
                   </tr>
                 );

@@ -54,12 +54,12 @@ export function SupportForm({
   return (
     <form onSubmit={submit} className="glass rounded-2xl p-6 space-y-4">
       <div className="flex items-center gap-2">
-        <LifeBuoy className="text-[#A78BFA]" size={18} />
-        <h2 className="font-semibold text-white text-lg">Open a support ticket</h2>
+        <LifeBuoy className="text-[#059669]" size={18} />
+        <h2 className="font-semibold text-slate-900 text-lg">Open a support ticket</h2>
       </div>
 
       <div>
-        <label htmlFor="support-subject" className="block text-sm text-[#C7D2E1] mb-1.5">Subject</label>
+        <label htmlFor="support-subject" className="block text-sm text-slate-600 mb-1.5">Subject</label>
         <input
           id="support-subject"
           value={subject}
@@ -72,7 +72,7 @@ export function SupportForm({
       </div>
 
       <div>
-        <label htmlFor="support-order" className="block text-sm text-[#C7D2E1] mb-1.5">Order reference (optional)</label>
+        <label htmlFor="support-order" className="block text-sm text-slate-600 mb-1.5">Order reference (optional)</label>
         <input
           id="support-order"
           value={orderReference}
@@ -87,7 +87,7 @@ export function SupportForm({
       </div>
 
       <div>
-        <label htmlFor="support-message" className="block text-sm text-[#C7D2E1] mb-1.5">Message</label>
+        <label htmlFor="support-message" className="block text-sm text-slate-600 mb-1.5">Message</label>
         <textarea
           id="support-message"
           value={message}
@@ -100,8 +100,8 @@ export function SupportForm({
         />
       </div>
 
-      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-      {success && <p role="status" className="text-sm text-[#86EFAC]">{success}</p>}
+      {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+      {success && <p role="status" className="text-sm text-emerald-700">{success}</p>}
 
       <button type="submit" disabled={busy} className="btn-primary disabled:opacity-60">
         {busy ? 'Sending...' : 'Send to support'}

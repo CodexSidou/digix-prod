@@ -15,12 +15,12 @@ export default async function OrdersPage() {
 
   return (
     <div className="container-shell py-10">
-      <h1 className="section-title text-4xl text-white">My orders</h1>
-      <p className="text-[#94A3B8] mt-2 mb-8">Order history for {session.email}</p>
+      <h1 className="section-title text-4xl text-slate-900">My orders</h1>
+      <p className="text-slate-500 mt-2 mb-8">Order history for {session.email}</p>
 
       {orders.length === 0 ? (
         <div className="glass rounded-2xl p-10 text-center">
-          <p className="text-[#C7D2E1]">No orders yet.</p>
+          <p className="text-slate-600">No orders yet.</p>
           <Link href="/store" className="btn-primary mt-5">Start shopping</Link>
         </div>
       ) : (
@@ -32,12 +32,12 @@ export default async function OrdersPage() {
             <tbody>
               {orders.map((o) => (
                 <tr key={o.id}>
-                  <td className="font-mono text-xs text-[#D7E1F0]">{o.reference}</td>
+                  <td className="font-mono text-xs text-slate-700">{o.reference}</td>
                   <td><span className="chip">{ORDER_STATUS_LABELS[o.status] ?? o.status}</span></td>
-                  <td className="text-sm text-[#B7C5D8]">{o.items.map((i) => `${i.productName} × ${i.quantity}`).join(', ')}</td>
-                  <td className="font-semibold text-white">{formatMoneySmart(o.totalMinor, o.currency)}</td>
-                  <td className="text-xs text-[#94A3B8]">{formatDate(o.createdAt)}</td>
-                  <td><Link href={`/account/orders/${o.id}`} className="text-sm text-[#A78BFA] hover:text-white font-semibold">View</Link></td>
+                  <td className="text-sm text-slate-600">{o.items.map((i) => `${i.productName} × ${i.quantity}`).join(', ')}</td>
+                  <td className="font-semibold text-slate-900">{formatMoneySmart(o.totalMinor, o.currency)}</td>
+                  <td className="text-xs text-slate-500">{formatDate(o.createdAt)}</td>
+                  <td><Link href={`/account/orders/${o.id}`} className="text-sm text-[#059669] hover:text-slate-900 font-semibold">View</Link></td>
                 </tr>
               ))}
             </tbody>

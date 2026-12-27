@@ -12,12 +12,12 @@ const faqs = [
 export default function FaqPage() {
   return (
     <div className="container-shell py-10 max-w-3xl">
-      <h1 className="section-title text-4xl text-white">Frequently asked questions</h1>
+      <h1 className="section-title text-4xl text-slate-900">Frequently asked questions</h1>
       <div className="mt-8 space-y-4">
         {faqs.map((f) => (
           <details key={f.q} className="glass rounded-2xl p-5">
-            <summary className="font-semibold text-white cursor-pointer">{f.q}</summary>
-            <p className="text-sm text-[#B7C5D8] mt-3 leading-7">{f.a}</p>
+            <summary className="font-semibold text-slate-900 cursor-pointer">{f.q}</summary>
+            <p className="text-sm text-slate-600 mt-3 leading-7">{f.a}</p>
           </details>
         ))}
       </div>

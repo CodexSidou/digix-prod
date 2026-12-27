@@ -40,18 +40,18 @@ export function DeliveryReveal({
   }
 
   return (
-    <div className="glass rounded-2xl p-6 border border-[#A78BFA]/20">
-      <div className="flex items-center gap-2 text-[#A78BFA]">
+    <div className="glass rounded-2xl p-6 border border-emerald-200">
+      <div className="flex items-center gap-2 text-[#059669]">
         <ShieldCheck size={18} />
-        <h2 className="font-semibold text-white">Secure digital delivery</h2>
+        <h2 className="font-semibold text-slate-900">Secure digital delivery</h2>
       </div>
-      <p className="text-xs text-[#94A3B8] mt-2">Encrypted at rest. Reveals are restricted to you and audited. Delivered {formatDateTime(deliveredAt)}.</p>
+      <p className="text-xs text-slate-500 mt-2">Encrypted at rest. Reveals are restricted to you and audited. Delivered {formatDateTime(deliveredAt)}.</p>
 
-      <div className="mt-4 rounded-xl bg-[#090B14] border border-white/10 px-4 py-3 font-mono text-sm text-[#E9DDFF] break-all">
+      <div className="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 font-mono text-sm text-slate-900 break-all">
         {secret ? (hidden ? maskedPreview : secret) : maskedPreview}
       </div>
 
-      {error && <p role="alert" className="text-sm text-red-300 mt-3">{error}</p>}
+      {error && <p role="alert" className="text-sm text-red-600 mt-3">{error}</p>}
 
       {secret ? (
         <button type="button" className="btn-secondary mt-4" onClick={() => setHidden((h) => !h)}>
@@ -62,7 +62,7 @@ export function DeliveryReveal({
           <Eye size={16} /> {busy ? 'Revealing...' : revealsLeft <= 0 ? 'Reveal limit reached' : `Reveal key (${revealsLeft} left)`}
         </button>
       )}
-      <p className="text-[11px] text-[#7f8ea3] mt-3">Never share your key. Each reveal is recorded on your order.</p>
+      <p className="text-[11px] text-slate-400 mt-3">Never share your key. Each reveal is recorded on your order.</p>
     </div>
   );
 }

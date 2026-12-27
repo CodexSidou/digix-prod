@@ -27,28 +27,28 @@ export default async function AdminTransactionsPage() {
 
   return (
     <div>
-      <h1 className="section-title text-3xl md:text-4xl text-white">Transactions & financial ledger</h1>
-      <p className="text-[#94A3B8] mt-2 mb-6">
+      <h1 className="section-title text-3xl md:text-4xl text-slate-900">Transactions & financial ledger</h1>
+      <p className="text-slate-500 mt-2 mb-6">
         Ledger entries written when a payment is confirmed, a manual supplier purchase is recorded, or a refund is approved. Amounts are in the order currency; supplier purchases and refunds are negative.
       </p>
 
       <div className="grid sm:grid-cols-3 gap-4 mb-6">
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-[#94A3B8]">Sales (confirmed payments)</div>
-          <div className="text-2xl font-bold text-white mt-1">{formatMoneySmart(salesMinor, currency)}</div>
+          <div className="text-xs text-slate-500">Sales (confirmed payments)</div>
+          <div className="text-2xl font-bold text-slate-900 mt-1">{formatMoneySmart(salesMinor, currency)}</div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-[#94A3B8]">Supplier purchase cost recorded</div>
-          <div className="text-2xl font-bold text-white mt-1">{formatMoneySmart(purchasesMinor, currency)}</div>
+          <div className="text-xs text-slate-500">Supplier purchase cost recorded</div>
+          <div className="text-2xl font-bold text-slate-900 mt-1">{formatMoneySmart(purchasesMinor, currency)}</div>
         </div>
         <div className="glass rounded-2xl p-5">
-          <div className="text-xs text-[#94A3B8]">Refunds recorded</div>
-          <div className="text-2xl font-bold text-white mt-1">{formatMoneySmart(refundsMinor, currency)}</div>
+          <div className="text-xs text-slate-500">Refunds recorded</div>
+          <div className="text-2xl font-bold text-slate-900 mt-1">{formatMoneySmart(refundsMinor, currency)}</div>
         </div>
       </div>
 
       {transactions.length === 0 ? (
-        <div className="glass rounded-2xl p-10 text-center text-[#94A3B8]">No transactions yet.</div>
+        <div className="glass rounded-2xl p-10 text-center text-slate-500">No transactions yet.</div>
       ) : (
         <div className="glass rounded-2xl overflow-x-auto">
           <table>
@@ -58,14 +58,14 @@ export default async function AdminTransactionsPage() {
                 const order = orderById.get(t.orderId);
                 return (
                   <tr key={t.id}>
-                    <td className="text-xs text-[#94A3B8]">{formatDateTime(t.createdAt)}</td>
+                    <td className="text-xs text-slate-500">{formatDateTime(t.createdAt)}</td>
                     <td>
-                      <div className="font-mono text-xs text-[#D7E1F0]">{order?.reference ?? t.orderId.slice(0, 8)}</div>
-                      {order && <div className="text-[11px] text-[#7f8ea3]">{order.status}</div>}
+                      <div className="font-mono text-xs text-slate-700">{order?.reference ?? t.orderId.slice(0, 8)}</div>
+                      {order && <div className="text-[11px] text-slate-500">{order.status}</div>}
                     </td>
                     <td className="text-sm">{TYPE_LABELS[t.type] ?? t.type}</td>
-                    <td className={`font-semibold ${t.amountMinor < 0 ? 'text-red-300' : 'text-[#86EFAC]'}`}>{formatMoneySmart(t.amountMinor, t.currency)}</td>
-                    <td className="font-mono text-[11px] text-[#94A3B8] break-all">{t.reference || '—'}</td>
+                    <td className={`font-semibold ${t.amountMinor < 0 ? 'text-red-600' : 'text-emerald-700'}`}>{formatMoneySmart(t.amountMinor, t.currency)}</td>
+                    <td className="font-mono text-[11px] text-slate-500 break-all">{t.reference || '—'}</td>
                   </tr>
                 );
               })}
@@ -73,7 +73,7 @@ export default async function AdminTransactionsPage() {
           </table>
         </div>
       )}
-      <p className="text-xs text-[#7f8ea3] mt-3">
+      <p className="text-xs text-slate-500 mt-3">
         Supplier purchase cost is recorded at the cheapest enabled offer price when an operator records a manual fulfillment. Payment fees are charged by Chargily Pay separately and are not in this ledger.
       </p>
     </div>

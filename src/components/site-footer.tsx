@@ -38,31 +38,31 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="relative border-t border-white/[0.07] bg-[#05070d] mt-20">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7c3aed]/50 to-transparent" />
+    <footer className="relative border-t border-slate-200 bg-white mt-20">
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#059669]/50 to-transparent" />
       <div className="container-shell py-14 grid gap-10 md:grid-cols-12">
         <div className="md:col-span-5">
           <Link href="/" className="inline-flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#7c3aed] via-[#4f46e5] to-[#2563eb] grid place-items-center font-display font-bold text-lg text-white ring-1 ring-white/20">
+            <div className="h-9 w-9 rounded-xl bg-[#059669] grid place-items-center font-display font-bold text-lg text-white">
               D
             </div>
             <div>
-              <div className="font-display font-bold text-2xl tracking-[0.06em] text-white leading-none">{APP_NAME}</div>
-              <div className="text-[9px] font-semibold tracking-[0.26em] text-[#a78bfa] mt-1">{t.brand.tagline}</div>
+              <div className="font-display font-bold text-2xl tracking-[0.06em] text-slate-900 leading-none">{APP_NAME}</div>
+              <div className="text-[9px] font-semibold tracking-[0.26em] text-[#059669] mt-1">{t.brand.tagline}</div>
             </div>
           </Link>
-          <p className="text-[#94a3b8] text-sm mt-5 leading-6 max-w-sm">
+          <p className="text-slate-600 text-sm mt-5 leading-6 max-w-sm">
             {t.footer.description}
           </p>
           <div className="flex flex-wrap gap-2 mt-5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px] font-medium text-[#cbd5e1]">
-              <ShieldCheck size={13} className="text-[#10b981]" /> Chargily Pay
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium text-slate-700">
+              <ShieldCheck size={13} className="text-[#059669]" /> Chargily Pay
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px] font-medium text-[#cbd5e1]">
-              <Lock size={13} className="text-[#a78bfa]" /> AES-256-GCM
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium text-slate-700">
+              <Lock size={13} className="text-[#059669]" /> AES-256-GCM
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.07] text-[11px] font-medium text-[#cbd5e1]">
-              <Globe size={13} className="text-[#38bdf8]" /> CIB / Edahabia
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-medium text-slate-700">
+              <Globe size={13} className="text-[#0891b2]" /> CIB / Edahabia
             </span>
           </div>
         </div>
@@ -70,11 +70,11 @@ export function SiteFooter() {
         <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
           {cols.map((c) => (
             <div key={c.title}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-white mb-4">{c.title}</h3>
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-900 mb-4">{c.title}</h3>
               <ul className="space-y-2.5">
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="text-sm text-[#94a3b8] hover:text-white transition-colors">
+                    <Link href={l.href} className="text-sm text-slate-600 hover:text-[#059669] transition-colors">
                       {l.label}
                     </Link>
                   </li>
@@ -85,8 +85,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/[0.06]">
-        <div className="container-shell py-5 flex flex-col sm:flex-row gap-2 justify-between items-center text-xs text-[#64748b]">
+      <div className="border-t border-slate-200">
+        <div className="container-shell py-5 flex flex-col sm:flex-row gap-2 justify-between items-center text-xs text-slate-500">
           <p>© {new Date().getFullYear()} {APP_NAME}. {t.footer.rights}</p>
           <p>{t.footer.payments}</p>
         </div>

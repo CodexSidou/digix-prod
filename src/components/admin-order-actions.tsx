@@ -141,12 +141,12 @@ export function AdminOrderActions({
       </div>
 
       {showFulfill && canFulfill && (
-        <form onSubmit={fulfill} className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3">
-          <p className="text-[11px] text-[#94A3B8] leading-5">
+        <form onSubmit={fulfill} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <p className="text-[11px] text-slate-500 leading-5">
             Buy the item from the selected supplier first, then record the delivered key here. It is encrypted at rest; the customer can reveal it up to 3 times.
           </p>
           <div>
-            <label htmlFor={`secret-${orderId}`} className="block text-[11px] text-[#C7D2E1] mb-1">Delivered key or code</label>
+            <label htmlFor={`secret-${orderId}`} className="block text-[11px] text-slate-600 mb-1">Delivered key or code</label>
             <textarea
               id={`secret-${orderId}`}
               required
@@ -160,7 +160,7 @@ export function AdminOrderActions({
             />
           </div>
           <div>
-            <label htmlFor={`supplier-ref-${orderId}`} className="block text-[11px] text-[#C7D2E1] mb-1">Supplier reference (optional)</label>
+            <label htmlFor={`supplier-ref-${orderId}`} className="block text-[11px] text-slate-600 mb-1">Supplier reference (optional)</label>
             <input
               id={`supplier-ref-${orderId}`}
               type="text"
@@ -177,8 +177,8 @@ export function AdminOrderActions({
         </form>
       )}
 
-      {msg && <p className="text-xs text-[#86EFAC] leading-5">{msg}</p>}
-      {error && <p role="alert" className="text-xs text-red-300 leading-5">{error}</p>}
+      {msg && <p className="text-xs text-emerald-700 leading-5">{msg}</p>}
+      {error && <p role="alert" className="text-xs text-red-600 leading-5">{error}</p>}
     </div>
   );
 }

@@ -16,14 +16,14 @@ export default async function LibraryPage() {
   return (
     <div className="container-shell py-10">
       <div className="flex items-center gap-3 mb-2">
-        <Library className="text-[#A78BFA]" size={24} />
-        <h1 className="section-title text-4xl text-white">Digital library</h1>
+        <Library className="text-[#059669]" size={24} />
+        <h1 className="section-title text-4xl text-slate-900">Digital library</h1>
       </div>
-      <p className="text-[#94A3B8] mb-8">Delivered products. Keys are revealed securely on the order page.</p>
+      <p className="text-slate-500 mb-8">Delivered products. Keys are revealed securely on the order page.</p>
 
       {delivered.length === 0 ? (
         <div className="glass rounded-2xl p-10 text-center">
-          <p className="text-[#C7D2E1]">Your library is empty. Delivered products will appear here.</p>
+          <p className="text-slate-600">Your library is empty. Delivered products will appear here.</p>
           <Link href="/store" className="btn-primary mt-5">Browse store</Link>
         </div>
       ) : (
@@ -33,13 +33,13 @@ export default async function LibraryPage() {
               <div className="chip mb-3">Delivered</div>
               {o.items.map((i) => (
                 <div key={i.id} className="mb-3">
-                  <h2 className="font-semibold text-white">{i.productName}</h2>
-                  <p className="text-xs text-[#94A3B8] mt-1">{i.variantLabel} · {i.region}</p>
+                  <h2 className="font-semibold text-slate-900">{i.productName}</h2>
+                  <p className="text-xs text-slate-500 mt-1">{i.variantLabel} · {i.region}</p>
                 </div>
               ))}
               <div className="flex items-center justify-between mt-4">
-                <span className="text-xs text-[#94A3B8]">{o.delivery ? formatDate(o.delivery.deliveredAt) : ''}</span>
-                <Link href={`/account/orders/${o.id}`} className="text-sm font-semibold text-[#A78BFA] hover:text-white">Reveal key →</Link>
+                <span className="text-xs text-slate-500">{o.delivery ? formatDate(o.delivery.deliveredAt) : ''}</span>
+                <Link href={`/account/orders/${o.id}`} className="text-sm font-semibold text-[#059669] hover:text-slate-900">Reveal key →</Link>
               </div>
             </div>
           ))}

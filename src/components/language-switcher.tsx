@@ -17,18 +17,18 @@ export function LanguageSwitcher() {
   }
 
   return (
-    <label className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] text-xs text-[#cbd5e1] hover:border-white/20 transition-colors cursor-pointer">
-      <Globe size={14} className="text-[#94a3b8] shrink-0" />
+    <label className="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 hover:border-slate-300 transition-colors cursor-pointer">
+      <Globe size={14} className="text-slate-500 shrink-0" />
       <span className="sr-only">{t.common.language}</span>
       <select
         value={locale}
         disabled={pending}
         onChange={(e) => setLocale(e.target.value as Locale)}
-        className="!p-0 !pr-1 !bg-transparent !border-0 !shadow-none !text-xs font-medium text-[#cbd5e1] focus:!ring-0 cursor-pointer"
+        className="!p-0 !pr-1 !bg-transparent !border-0 !shadow-none !text-xs font-medium text-slate-700 focus:!ring-0 cursor-pointer"
         aria-label={t.common.language}
       >
         {locales.map((l) => (
-          <option key={l} value={l} className="bg-[#0d111c] text-white">{localeNames[l]}</option>
+          <option key={l} value={l} className="bg-white text-slate-900">{localeNames[l]}</option>
         ))}
       </select>
     </label>

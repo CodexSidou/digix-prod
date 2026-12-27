@@ -70,19 +70,19 @@ export default async function StorePage({
 
   return (
     <div className="container-shell py-10 md:py-12">
-      <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#101526] via-[#0d111c] to-[#090d18] p-7 md:p-10 mb-8">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-[#7c3aed]/20 blur-3xl" />
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-7 md:p-10 mb-8">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-emerald-500/10 blur-3xl" />
         <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <div className="eyebrow">DIGIX Store</div>
-            <h1 className="section-title text-4xl md:text-5xl text-white mt-2">All digital products</h1>
-            <p className="text-[#94a3b8] mt-3 max-w-xl">
+            <h1 className="section-title text-4xl md:text-5xl text-slate-900 mt-2">All digital products</h1>
+            <p className="text-slate-600 mt-3 max-w-xl">
               Game keys, gift cards and top-ups with clear region labels and verified pricing in DZD.
             </p>
           </div>
           {!loadError && (
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-1.5 text-sm font-medium text-[#cbd5e1] self-start md:self-auto">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700 self-start md:self-auto">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
               {list.length} product{list.length === 1 ? '' : 's'}
             </div>
           )}
@@ -100,8 +100,8 @@ export default async function StorePage({
                 href="/store"
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
                   !category
-                    ? 'bg-[#7c3aed] border-[#7c3aed] text-white'
-                    : 'bg-white/[0.03] border-white/[0.08] text-[#94a3b8] hover:text-white hover:border-white/20'
+                    ? 'bg-[#059669] border-[#059669] text-white'
+                    : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
                 All
@@ -114,8 +114,8 @@ export default async function StorePage({
                     href={`/store?category=${encodeURIComponent(c.slug)}`}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
                       active
-                        ? 'bg-[#7c3aed] border-[#7c3aed] text-white'
-                        : 'bg-white/[0.03] border-white/[0.08] text-[#94a3b8] hover:text-white hover:border-white/20'
+                        ? 'bg-[#059669] border-[#059669] text-white'
+                        : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                     }`}
                   >
                     {c.name}
@@ -128,7 +128,7 @@ export default async function StorePage({
           {/* Filter bar */}
           <form className="surface-card rounded-2xl p-3.5 mb-8 grid md:grid-cols-12 gap-3 items-center">
             <div className="relative md:col-span-4">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748b] pointer-events-none" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 name="q"
                 defaultValue={q}
@@ -161,11 +161,11 @@ export default async function StorePage({
 
           {list.length === 0 ? (
             <div className="surface-card rounded-3xl p-12 text-center">
-              <div className="mx-auto h-12 w-12 rounded-2xl bg-white/[0.04] border border-white/[0.08] grid place-items-center text-[#94a3b8] mb-4">
+              <div className="mx-auto h-12 w-12 rounded-2xl bg-slate-100 border border-slate-200 grid place-items-center text-slate-500 mb-4">
                 <Search size={22} />
               </div>
-              <h2 className="text-xl font-semibold text-white">No products found</h2>
-              <p className="text-[#94a3b8] mt-2 text-sm">Try a different search query or clear your active filters.</p>
+              <h2 className="text-xl font-semibold text-slate-900">No products found</h2>
+              <p className="text-slate-600 mt-2 text-sm">Try a different search query or clear your active filters.</p>
               {hasFilters && (
                 <Link href="/store" className="btn-secondary mt-6">Clear filters</Link>
               )}

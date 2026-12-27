@@ -27,10 +27,10 @@ export function AddToCart({ product }: { product: Product }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-3">
-        <label className="text-xs font-bold uppercase tracking-[0.1em] text-[#94a3b8]">
+        <label className="text-xs font-bold uppercase tracking-[0.1em] text-slate-500">
           Select edition / region
         </label>
-        <span className="text-xs text-[#64748b]">{product.variants.length} option{product.variants.length === 1 ? '' : 's'}</span>
+        <span className="text-xs text-slate-500">{product.variants.length} option{product.variants.length === 1 ? '' : 's'}</span>
       </div>
 
       <div className="grid gap-2.5" role="radiogroup" aria-label="Product variants">
@@ -46,25 +46,25 @@ export function AddToCart({ product }: { product: Product }) {
               onClick={() => setVariantId(v.id)}
               className={`flex items-center justify-between gap-4 rounded-2xl px-4 py-3.5 border text-left transition-all cursor-pointer ${
                 active
-                  ? 'border-[#8b5cf6] bg-[#7c3aed]/15 shadow-[0_0_0_1px_rgba(139,92,246,0.3)]'
-                  : 'border-white/[0.08] bg-[#070910]/60 hover:border-white/20 hover:bg-white/[0.03]'
+                  ? 'border-[#059669] bg-emerald-50 shadow-[0_0_0_1px_rgba(5,150,105,0.2)]'
+                  : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
               <div className="flex items-start gap-3">
-                <span className={`mt-1 h-4 w-4 rounded-full border-2 grid place-items-center shrink-0 transition-colors ${active ? 'border-[#a78bfa]' : 'border-white/25'}`}>
-                  {active && <span className="h-2 w-2 rounded-full bg-[#a78bfa]" />}
+                <span className={`mt-1 h-4 w-4 rounded-full border-2 grid place-items-center shrink-0 transition-colors ${active ? 'border-[#059669]' : 'border-slate-300'}`}>
+                  {active && <span className="h-2 w-2 rounded-full bg-[#059669]" />}
                 </span>
                 <div>
-                  <div className="text-sm font-semibold text-white">{v.label}</div>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#94a3b8] mt-1">
-                    <span>Region: <strong className="text-[#cbd5e1]">{v.region}</strong></span>
+                  <div className="text-sm font-semibold text-slate-900">{v.label}</div>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500 mt-1">
+                    <span>Region: <strong className="text-slate-700">{v.region}</strong></span>
                     <span>•</span>
-                    <span className={v.deliveryType === 'instant' ? 'text-cyan-300 inline-flex items-center gap-1' : ''}>
-                      {v.deliveryType === 'instant' && <Zap size={11} className="fill-cyan-300" />}
+                    <span className={v.deliveryType === 'instant' ? 'text-cyan-700 inline-flex items-center gap-1' : ''}>
+                      {v.deliveryType === 'instant' && <Zap size={11} className="fill-cyan-600" />}
                       {v.deliveryType === 'instant' ? 'Instant' : 'Manual'}
                     </span>
                     <span>•</span>
-                    <span className={inStock ? 'text-emerald-400' : 'text-red-400'}>
+                    <span className={inStock ? 'text-emerald-700' : 'text-red-600'}>
                       {inStock ? `${v.stockCount} in stock` : 'Out of stock'}
                     </span>
                   </div>
@@ -72,9 +72,9 @@ export function AddToCart({ product }: { product: Product }) {
               </div>
 
               <div className="text-right shrink-0">
-                <div className="font-bold text-white tabular-nums">{formatMoneySmart(v.retailPriceMinor, v.currency)}</div>
+                <div className="font-bold text-slate-900 tabular-nums">{formatMoneySmart(v.retailPriceMinor, v.currency)}</div>
                 {v.compareAtMinor && (
-                  <div className="text-xs text-[#64748b] line-through tabular-nums">{formatMoneySmart(v.compareAtMinor, v.currency)}</div>
+                  <div className="text-xs text-slate-400 line-through tabular-nums">{formatMoneySmart(v.compareAtMinor, v.currency)}</div>
                 )}
               </div>
             </button>
@@ -83,19 +83,19 @@ export function AddToCart({ product }: { product: Product }) {
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <div className="flex items-center h-12 rounded-xl border border-white/[0.1] bg-[#070910]">
+        <div className="flex items-center h-12 rounded-xl border border-slate-200 bg-white">
           <button
             type="button"
-            className="h-full px-3.5 text-[#94a3b8] hover:text-white transition-colors cursor-pointer"
+            className="h-full px-3.5 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
             onClick={() => setQty((q) => Math.max(1, q - 1))}
             aria-label="Decrease quantity"
           >
             <Minus size={15} />
           </button>
-          <span className="px-2 min-w-9 text-center text-sm font-bold text-white tabular-nums">{qty}</span>
+          <span className="px-2 min-w-9 text-center text-sm font-bold text-slate-900 tabular-nums">{qty}</span>
           <button
             type="button"
-            className="h-full px-3.5 text-[#94a3b8] hover:text-white transition-colors cursor-pointer"
+            className="h-full px-3.5 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
             onClick={() => setQty((q) => Math.min(10, q + 1))}
             aria-label="Increase quantity"
           >
@@ -121,8 +121,8 @@ export function AddToCart({ product }: { product: Product }) {
         </button>
       </div>
 
-      <p className="text-[11px] text-[#64748b] mt-3.5 flex items-center gap-1.5">
-        <ShieldCheck size={13} className="text-emerald-400 shrink-0" />
+      <p className="text-[11px] text-slate-500 mt-3.5 flex items-center gap-1.5">
+        <ShieldCheck size={13} className="text-emerald-600 shrink-0" />
         By purchasing you confirm the selected region/platform matches your account.
       </p>
     </div>

@@ -29,8 +29,8 @@ export default async function CheckoutPage() {
     <div className="container-shell py-10 md:py-12">
       <div className="mb-8">
         <div className="eyebrow">Secure checkout</div>
-        <h1 className="section-title text-4xl md:text-5xl text-white mt-2">Checkout</h1>
-        <p className="text-[#94a3b8] mt-2">Pay in Algerian dinars (DZD) with Chargily Pay. Orders are confirmed by a signed payment notification.</p>
+        <h1 className="section-title text-4xl md:text-5xl text-slate-900 mt-2">Checkout</h1>
+        <p className="text-slate-500 mt-2">Pay in Algerian dinars (DZD) with Chargily Pay. Orders are confirmed by a signed payment notification.</p>
       </div>
       {loadError ? (
         <SetupNotice title="Checkout unavailable" hint={loadError} />

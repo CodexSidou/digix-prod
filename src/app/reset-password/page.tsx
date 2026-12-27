@@ -46,18 +46,18 @@ export default function ResetPasswordPage() {
 
   return (
     <div className="container-shell py-16 max-w-md">
-      <p className="text-[#A78BFA] font-semibold text-sm tracking-wide uppercase">Account security</p>
-      <h1 className="section-title text-4xl text-white mt-2 mb-6">Choose a new password</h1>
+      <p className="text-[#059669] font-semibold text-sm tracking-wide uppercase">Account security</p>
+      <h1 className="section-title text-4xl text-slate-900 mt-2 mb-6">Choose a new password</h1>
 
       {done ? (
         <div className="glass rounded-2xl p-6">
-          <p className="text-[#86EFAC] font-medium">Your password has been updated.</p>
+          <p className="text-emerald-700 font-medium">Your password has been updated.</p>
           <Link href="/account" className="btn-primary mt-5 w-full">Go to my account</Link>
         </div>
       ) : (
         <form onSubmit={submit} className="glass rounded-2xl p-6 space-y-4">
           <div>
-            <label htmlFor="new-password" className="block text-sm text-[#C7D2E1] mb-1.5">New password</label>
+            <label htmlFor="new-password" className="block text-sm text-slate-600 mb-1.5">New password</label>
             <input
               id="new-password"
               type="password"
@@ -70,7 +70,7 @@ export default function ResetPasswordPage() {
             />
           </div>
           <div>
-            <label htmlFor="confirm-password" className="block text-sm text-[#C7D2E1] mb-1.5">Confirm password</label>
+            <label htmlFor="confirm-password" className="block text-sm text-slate-600 mb-1.5">Confirm password</label>
             <input
               id="confirm-password"
               type="password"
@@ -82,12 +82,12 @@ export default function ResetPasswordPage() {
               required
             />
           </div>
-          {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
           <button type="submit" disabled={busy} className="btn-primary w-full disabled:opacity-60">
             {busy ? 'Saving...' : 'Update password'}
           </button>
-          <p className="text-xs text-[#94A3B8] text-center">
-            Link expired? <Link href="/forgot-password" className="text-[#A78BFA] hover:text-white">Request a new reset link</Link>
+          <p className="text-xs text-slate-500 text-center">
+            Link expired? <Link href="/forgot-password" className="text-[#059669] hover:text-slate-900">Request a new reset link</Link>
           </p>
         </form>
       )}

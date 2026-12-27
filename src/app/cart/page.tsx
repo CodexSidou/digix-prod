@@ -25,7 +25,7 @@ export default async function CartPage() {
     <div className="container-shell py-10 md:py-12">
       <div className="mb-8">
         <div className="eyebrow">Your cart</div>
-        <h1 className="section-title text-4xl md:text-5xl text-white mt-2">Shopping cart</h1>
+        <h1 className="section-title text-4xl md:text-5xl text-slate-900 mt-2">Shopping cart</h1>
       </div>
       {loadError ? <SetupNotice title="Cart unavailable" hint={loadError} /> : <CartView products={products} />}
     </div>
